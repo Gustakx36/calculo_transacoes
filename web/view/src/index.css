@@ -1,0 +1,329 @@
+/* =====================================================================
+   BASE GLOBAL + DESIGN TOKENS  (multi-tema)
+   ---------------------------------------------------------------------
+   Quatro temas, todos dirigidos por variáveis em [data-theme] no <html>:
+     - dark    (padrão) — "neon-fintech": preto profundo + acentos neon
+     - light   — claro, superfícies brancas foscas
+     - dracula — paleta Dracula clássica
+     - purple  — violeta profundo com acento magenta
+
+   A troca de tema é animada por uma "bolha" (clip-path circular saindo do
+   ponto do clique) via View Transitions API — ver src/hooks/useTheme.js.
+   Navegadores sem suporte apenas trocam o tema instantaneamente.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ---------------------------------------------------------------------
+   TEMA PADRÃO (DARK)
+   --------------------------------------------------------------------- */
+:root {
+  /* Fundo e superfícies */
+  --bg-0: #0a0d12;
+  --bg-1: #10151c;
+  --surface: rgba(23, 28, 37, 0.85);
+  --surface-solid: #161b23;
+  --surface-soft: rgba(255, 255, 255, 0.035);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Texto */
+  --text: #e8eef4;
+  --text-dim: #9aa7b4;
+  --text-faint: #5d6b78;
+
+  /* Acentos semânticos */
+  --mint: #34d39a;
+  --mint-soft: rgba(52, 211, 154, 0.16);
+  --mint-glow: rgba(52, 211, 154, 0.45);
+
+  --coral: #fb5a78;
+  --coral-soft: rgba(251, 90, 120, 0.16);
+  --coral-glow: rgba(251, 90, 120, 0.40);
+
+  --cyan: #38e0ff;
+  --cyan-soft: rgba(56, 224, 255, 0.14);
+  --cyan-glow: rgba(56, 224, 255, 0.40);
+
+  --violet: #8b7bf6;
+  --amber: #ffcf5c;
+
+  /* Superfícies derivadas (linhas, overlays) — tokenizadas p/ os 4 temas */
+  --row-bg: rgba(20, 25, 33, 0.60);
+  --row-bg-hover: rgba(28, 34, 44, 0.85);
+  --sub-row-bg: rgba(16, 20, 27, 0.70);
+  --sub-row-bg-hover: rgba(26, 32, 42, 0.90);
+  --overlay-bg: rgba(10, 13, 18, 0.60);
+  --modal-overlay-bg: rgba(6, 8, 12, 0.72);
+  --track-bg: rgba(255, 255, 255, 0.08);
+  --sidebar-bg: rgba(14, 18, 25, 0.72);
+
+  /* Atmosfera do fundo (bem discreta no dark, estilo "produto") */
+  --glow-1: rgba(52, 211, 154, 0.07);
+  --glow-2: rgba(56, 224, 255, 0.05);
+  --glow-3: rgba(139, 123, 246, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.015);
+  --scrollbar: rgba(255, 255, 255, 0.12);
+  --scrollbar-hover: rgba(52, 211, 154, 0.35);
+
+  /* Tipografia */
+  --font-display: 'Syne', 'Trebuchet MS', sans-serif;
+  --font-body: 'Sora', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Raios e sombras */
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-panel: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+  --shadow-soft: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------------------------------------------------
+   TEMA LIGHT
+   --------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  --bg-0: #eceff5;
+  --bg-1: #f5f7fb;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-soft: rgba(15, 23, 42, 0.035);
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --text: #10192b;
+  --text-dim: #51607a;
+  --text-faint: #8593a8;
+
+  --mint: #0fae74;
+  --mint-soft: rgba(15, 174, 116, 0.14);
+  --mint-glow: rgba(15, 174, 116, 0.32);
+
+  --coral: #e0384f;
+  --coral-soft: rgba(224, 56, 79, 0.12);
+  --coral-glow: rgba(224, 56, 79, 0.28);
+
+  --cyan: #0e8fc9;
+  --cyan-soft: rgba(14, 143, 201, 0.12);
+  --cyan-glow: rgba(14, 143, 201, 0.30);
+
+  --violet: #6d5ef0;
+  --amber: #c9860a;
+
+  --row-bg: rgba(255, 255, 255, 0.78);
+  --row-bg-hover: #ffffff;
+  --sub-row-bg: rgba(240, 243, 249, 0.85);
+  --sub-row-bg-hover: #ffffff;
+  --overlay-bg: rgba(236, 239, 245, 0.62);
+  --modal-overlay-bg: rgba(15, 23, 42, 0.32);
+  --track-bg: rgba(15, 23, 42, 0.08);
+  --sidebar-bg: rgba(255, 255, 255, 0.88);
+
+  --glow-1: rgba(15, 174, 116, 0.14);
+  --glow-2: rgba(14, 143, 201, 0.14);
+  --glow-3: rgba(224, 56, 79, 0.10);
+  --grid-line: rgba(15, 23, 42, 0.030);
+  --scrollbar: rgba(15, 23, 42, 0.18);
+  --scrollbar-hover: rgba(15, 174, 116, 0.45);
+
+  --shadow-panel: 0 24px 60px -28px rgba(31, 45, 71, 0.30);
+  --shadow-soft: 0 10px 30px -14px rgba(31, 45, 71, 0.22);
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------
+   TEMA DRACULA
+   --------------------------------------------------------------------- */
+:root[data-theme="dracula"] {
+  --bg-0: #191a21;
+  --bg-1: #282a36;
+  --surface: rgba(40, 42, 54, 0.72);
+  --surface-solid: #21222c;
+  --surface-soft: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(189, 147, 249, 0.32);
+
+  --text: #f8f8f2;
+  --text-dim: #aab0d4;
+  --text-faint: #6272a4;
+
+  --mint: #50fa7b;
+  --mint-soft: rgba(80, 250, 123, 0.15);
+  --mint-glow: rgba(80, 250, 123, 0.45);
+
+  --coral: #ff5555;
+  --coral-soft: rgba(255, 85, 85, 0.16);
+  --coral-glow: rgba(255, 85, 85, 0.40);
+
+  --cyan: #8be9fd;
+  --cyan-soft: rgba(139, 233, 253, 0.14);
+  --cyan-glow: rgba(139, 233, 253, 0.40);
+
+  --violet: #bd93f9;
+  --amber: #f1fa8c;
+
+  --row-bg: rgba(40, 42, 54, 0.78);
+  --row-bg-hover: rgba(52, 54, 70, 0.92);
+  --sub-row-bg: rgba(33, 34, 44, 0.72);
+  --sub-row-bg-hover: rgba(52, 54, 70, 0.88);
+  --overlay-bg: rgba(25, 26, 33, 0.55);
+  --modal-overlay-bg: rgba(15, 16, 21, 0.72);
+  --track-bg: rgba(255, 255, 255, 0.07);
+  --sidebar-bg: rgba(33, 34, 44, 0.86);
+
+  --glow-1: rgba(80, 250, 123, 0.14);
+  --glow-2: rgba(139, 233, 253, 0.14);
+  --glow-3: rgba(255, 121, 198, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.025);
+  --scrollbar: rgba(189, 147, 249, 0.22);
+  --scrollbar-hover: rgba(189, 147, 249, 0.5);
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------
+   TEMA PURPLE
+   --------------------------------------------------------------------- */
+:root[data-theme="purple"] {
+  --bg-0: #120a24;
+  --bg-1: #1b1033;
+  --surface: rgba(42, 24, 70, 0.60);
+  --surface-solid: #1d1136;
+  --surface-soft: rgba(255, 255, 255, 0.04);
+  --border: rgba(180, 140, 255, 0.13);
+  --border-strong: rgba(180, 140, 255, 0.30);
+
+  --text: #f2ebff;
+  --text-dim: #bba9e2;
+  --text-faint: #7d6aa8;
+
+  --mint: #2ee6a6;
+  --mint-soft: rgba(46, 230, 166, 0.15);
+  --mint-glow: rgba(46, 230, 166, 0.42);
+
+  --coral: #ff5d9e;
+  --coral-soft: rgba(255, 93, 158, 0.16);
+  --coral-glow: rgba(255, 93, 158, 0.42);
+
+  --cyan: #a855f7;
+  --cyan-soft: rgba(168, 85, 247, 0.16);
+  --cyan-glow: rgba(168, 85, 247, 0.48);
+
+  --violet: #c084fc;
+  --amber: #ffd36c;
+
+  --row-bg: rgba(38, 22, 62, 0.70);
+  --row-bg-hover: rgba(52, 30, 82, 0.86);
+  --sub-row-bg: rgba(29, 17, 54, 0.70);
+  --sub-row-bg-hover: rgba(52, 30, 82, 0.82);
+  --overlay-bg: rgba(18, 10, 36, 0.55);
+  --modal-overlay-bg: rgba(12, 6, 24, 0.74);
+  --track-bg: rgba(255, 255, 255, 0.06);
+  --sidebar-bg: rgba(29, 17, 54, 0.82);
+
+  --glow-1: rgba(168, 85, 247, 0.24);
+  --glow-2: rgba(192, 132, 252, 0.18);
+  --glow-3: rgba(255, 93, 158, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.025);
+  --scrollbar: rgba(168, 85, 247, 0.24);
+  --scrollbar-hover: rgba(192, 132, 252, 0.55);
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------
+   RESET + BASE
+   --------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg-0);
+  color: var(--text);
+  transition: background-color 0.4s ease;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+}
+
+#root {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: var(--mint);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--mint-glow);
+  color: var(--bg-0);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+  background-clip: padding-box;
+}
+
+/* ---------------------------------------------------------------------
+   TROCA DE TEMA (View Transitions API — animação de bolha)
+   O clip-path circular é aplicado por JS (useTheme). Aqui só desligamos
+   o cross-fade padrão para a bolha aparecer limpa, com a nova camada
+   revelada por cima da antiga.
+   --------------------------------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+::view-transition-old(root) {
+  z-index: 0;
+}

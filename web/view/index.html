@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Meu Financeiro</title>
+    <script>
+      // Aplica o tema salvo antes do primeiro paint (evita flash).
+      (function () {
+        try {
+          var t = localStorage.getItem("tema");
+          var ok = ["dark", "light", "dracula", "purple"];
+          document.documentElement.setAttribute(
+            "data-theme",
+            ok.indexOf(t) >= 0 ? t : "dark"
+          );
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

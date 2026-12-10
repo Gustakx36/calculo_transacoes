@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- brilho suave atrás do anel -->
+    <path android:pathData="M54,54m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="54" android:gradientRadius="34">
+                <item android:offset="0" android:color="#3038E0FF" />
+                <item android:offset="0.6" android:color="#1434D39A" />
+                <item android:offset="1" android:color="#0034D39A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- arco maior: receitas (menta -> ciano) -->
+    <path
+        android:pathData="M62.95,33.90 A22,22 0 1,1 32.65,48.68"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="36" android:startY="76" android:endX="74" android:endY="34">
+                <item android:offset="0" android:color="#FF34D39A" />
+                <item android:offset="1" android:color="#FF38E0FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- arco menor: despesas (coral) -->
+    <path
+        android:pathData="M37.65,39.28 A22,22 0 0,1 52.46,32.05"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFB5A78"
+        android:fillColor="#00000000" />
+    <!-- seta de alta -->
+    <path
+        android:pathData="M47,61 L61,47 M53,47 L61,47 L61,55"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#FFF2FFF9"
+        android:fillColor="#00000000" />
+</vector>

@@ -1,0 +1,77 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+react {
+    autolinkLibrariesWithApp()
+}
+
+def enableProguardInReleaseBuilds = false
+def jscFlavor = 'org.webkit:android-jsc:+'
+
+/**
+ * Versão do app: fonte ÚNICA é o "version" do package.json (o JS lê o mesmo
+ * valor em src/constants/appVersion.ts). versionCode é derivado dela
+ * (major*10000 + minor*100 + patch) — precisa ser crescente para o Android
+ * aceitar instalar a atualização por cima.
+ */
+def packageJson = new groovy.json.JsonSlurper().parseText(file("../../package.json").text)
+def appVersionName = packageJson.version.toString()
+def appVersionParts = appVersionName.tokenize('.').collect { it.isInteger() ? it.toInteger() : 0 }
+def appVersionCode = (appVersionParts.size() > 0 ? appVersionParts[0] : 0) * 10000 +
+        (appVersionParts.size() > 1 ? appVersionParts[1] : 0) * 100 +
+        (appVersionParts.size() > 2 ? appVersionParts[2] : 0)
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "com.calculotransacoes"
+    defaultConfig {
+        applicationId "com.calculotransacoes"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode appVersionCode
+        versionName appVersionName
+    }
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            // Em produção, gere seu próprio keystore (ver docs do RN).
+            signingConfig signingConfigs.debug
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+
+    // APK de release sai como financeiro{versão}.apk.
+    applicationVariants.all { variant ->
+        if (variant.buildType.name == "release") {
+            variant.outputs.all {
+                outputFileName = "financeiro${appVersionName}.apk"
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation("androidx.core:core-ktx:1.13.1")
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+}

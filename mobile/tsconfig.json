@@ -1,0 +1,11 @@
+{
+  "extends": "@react-native/typescript-config/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "types": []
+  },
+  "include": ["src", "index.js", "app.json"],
+  "exclude": ["node_modules", "android"]
+}
